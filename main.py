@@ -36,6 +36,9 @@ def main() -> None:
     assert text.count(".") == 1 and text.endswith("."), "entry must be one sentence"
     assert 1 <= len(text) <= 200, "entry must be 1 to 200 characters"
     assert "\n" not in text, "entry must be a single line"
+    assert text == text.strip(), "entry must not start or end with whitespace"
+    assert "  " not in text, "entry must not contain double spaces"
+    assert len(text.encode("utf-8")) == len(text), "entry must be plain ASCII"
     path = output_path()
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
